@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jugar es mi mundo · Guardería y refuerzo escolar</title>
+<meta name="description" content="Guardería, refuerzo escolar y manualidades para niños. Inscripciones abiertas, escríbenos por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sol:#FFC83D; --coral:#FF6B5B; --cielo:#4CC3F0; --menta:#5ED3A5; --uva:#8E6BE8;
+  --crema:#FFF8EC; --tinta:#2B2A3A;
+  --r:28px;
+}
+*{box-sizing:border-box;margin:0}
+html{scrollbar-width:none;-ms-overflow-style:none}          /* sin barra de scroll */
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+html.lenis,html.lenis body{height:auto}
+body{font:17px/1.6 Nunito,system-ui,sans-serif;background:var(--crema);color:var(--tinta);overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Fredoka,sans-serif;line-height:1.1}
+a{color:inherit}
+section{padding:96px 6vw;position:relative}
+.wrap{max-width:1100px;margin:auto}
+h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:16px}
+.tag{display:inline-block;background:var(--tinta);color:var(--crema);padding:4px 14px;border-radius:99px;font:600 .8rem Fredoka;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+
+/* nav */
+nav{position:fixed;inset:14px 14px auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 22px;background:#fffc;backdrop-filter:blur(10px);border-radius:99px;box-shadow:0 6px 24px #0001;max-width:1100px;margin:auto}
+.logo{font-weight:700;font-size:1.25rem;text-decoration:none}
+.logo b{color:var(--coral)}
+nav .links{display:flex;gap:22px;align-items:center}
+nav .links a{text-decoration:none;font-weight:700;font-size:.95rem}
+.btn{display:inline-block;background:var(--coral);color:#fff;font:600 1.05rem Fredoka;padding:14px 28px;border-radius:99px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 0 #c4483b}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 #c4483b}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c4483b}
+.btn.wa{background:#25D366;box-shadow:0 6px 0 #168a43}
+.btn.wa:hover{box-shadow:0 9px 0 #168a43}
+nav .btn{padding:9px 20px;font-size:.95rem;box-shadow:none}
+@media(max-width:720px){nav .links a:not(.btn){display:none}}
+
+/* hero */
+#inicio{min-height:100vh;display:grid;align-items:center;background:var(--sol);overflow:hidden;padding-top:130px}
+#inicio h1{font-size:clamp(2.8rem,9vw,7rem);max-width:12ch}
+#inicio h1 em{font-style:normal;color:#fff;text-shadow:4px 4px 0 var(--coral)}
+#inicio p{max-width:46ch;font-size:1.2rem;margin:22px 0 32px}
+.blob{position:absolute;border-radius:50%;animation:flota 7s ease-in-out infinite;z-index:0}
+.blob.a{width:260px;height:260px;background:var(--cielo);right:-60px;top:14%}
+.blob.b{width:140px;height:140px;background:var(--coral);right:18%;bottom:12%;animation-delay:-2s}
+.blob.c{width:90px;height:90px;background:var(--uva);left:48%;top:20%;animation-delay:-4s}
+.blob.d{width:200px;height:200px;border-radius:40% 60% 50% 50%;background:var(--menta);right:8%;top:48%;animation-delay:-1s}
+@keyframes flota{50%{transform:translateY(-26px) rotate(8deg)}}
+#inicio .wrap{position:relative;z-index:1}
+.ola{position:absolute;bottom:-1px;left:0;width:100%;height:60px}
+
+/* manualidades */
+#manualidades{background:var(--crema)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 40px}
+.chips span{background:#fff;padding:8px 18px;border-radius:99px;font-weight:700;box-shadow:0 3px 0 #0001}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.foto{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--c);display:grid;place-items:center;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.foto:nth-child(3n+2){margin-top:30px}
+.foto:hover{transform:rotate(-2deg) scale(1.03)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto .emo{font-size:4.5rem}
+.foto figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:#fffd;padding:8px 14px;border-radius:99px;font:600 .95rem Fredoka;text-align:center}
+
+/* precios */
+#precios{background:var(--cielo)}
+.planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:34px}
+.plan{background:#fff;border-radius:var(--r);padding:36px 30px;position:relative;box-shadow:0 10px 0 #0002}
+.plan.top{background:var(--sol)}
+.plan .pill{position:absolute;top:-14px;right:22px;background:var(--coral);color:#fff;padding:4px 14px;border-radius:99px;font:600 .85rem Fredoka}
+.plan h3{font-size:1.5rem}
+.precio{font:700 3.4rem Fredoka;margin:10px 0 4px}
+.precio small{font-size:1rem;font-weight:500}
+.plan ul{list-style:none;padding:0;margin-top:14px}
+.plan li{padding:5px 0 5px 28px;position:relative}
+.plan li::before{content:"★";position:absolute;left:0;color:var(--coral)}
+
+/* inscripción */
+#inscripcion{background:var(--menta)}
+.cols{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:start}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+form{background:#fff;padding:32px;border-radius:var(--r);display:grid;gap:16px;box-shadow:0 10px 0 #0002}
+label{display:grid;gap:6px;font-weight:700;font-size:.95rem}
+input,select,textarea{font:inherit;padding:12px 16px;border:2px solid #e7e2d6;border-radius:16px;background:var(--crema);width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--cielo);border-color:transparent}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:480px){.dos{grid-template-columns:1fr}}
+.nota{font-size:.85rem;opacity:.75}
+
+/* contacto */
+#contacto{background:var(--tinta);color:var(--crema);text-align:center}
+#contacto h2{margin-inline:auto}
+#contacto .tel{font:700 clamp(2rem,6vw,4rem) Fredoka;color:var(--sol);display:block;margin:10px 0 28px;text-decoration:none}
+footer{background:var(--tinta);color:#fff8;text-align:center;padding:0 6vw 40px;font-size:.9rem}
+
+/* whatsapp flotante */
+.fab{position:fixed;right:20px;bottom:20px;z-index:30;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px #0004;animation:pulso 2.4s infinite}
+.fab svg{width:34px;height:34px;fill:#fff}
+@keyframes pulso{50%{transform:scale(1.1)}}
+
+/* aparecer al bajar */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.blob,.fab{animation:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#inicio">Jugar es <b>mi mundo</b></a>
+  <div class="links">
+    <a href="#manualidades">Manualidades</a>
+    <a href="#precios">Precios</a>
+    <a href="#inscripcion">Inscripción</a>
+    <a class="btn wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</nav>
+
+<section id="inicio">
+  <i class="blob a"></i><i class="blob b"></i><i class="blob c"></i><i class="blob d"></i>
+  <div class="wrap">
+    <h1>Jugar es <em>mi mundo</em></h1>
+    <p>Guardería, refuerzo escolar y manualidades. Un lugar cálido donde los niños juegan, aprenden y hacen sus tareas acompañados.</p>
+    <a class="btn" href="#inscripcion">¡Inscribe a tu peque!</a>
+  </div>
+  <svg class="ola" viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#FFF8EC" d="M0 30c240 40 480 40 720 10s480-30 720 10v10H0z"/></svg>
+</section>
+
+<section id="manualidades">
+  <div class="wrap">
+    <span class="tag rv">Creatividad</span>
+    <h2 class="rv">Manualidades y tareas</h2>
+    <p class="rv">Además de cuidarlos, les enseñamos a crear con las manos. Estas son algunas de las cosas que hacemos juntos.</p>
+    <div class="chips rv"><span>🎨 Pintura</span><span>✂️ Collage</span><span>🧶 Tejido y lana</span><span>📄 Origami</span><span>🧸 Muñecos</span><span>🎁 Detalles para fiestas</span><span>📚 Tareas del colegio</span></div>
+    <div class="galeria" id="galeria"></div>
+  </div>
+</section>
+
+<section id="precios">
+  <div class="wrap">
+    <span class="tag rv">Precios</span>
+    <h2 class="rv">Refuerzo escolar</h2>
+    <p class="rv">Elige el plan que mejor se ajuste a tu familia.</p>
+    <div class="planes">
+      <article class="plan rv">
+        <h3>Quincenal</h3>
+        <div class="precio" data-precio="80000"></div><small>por quincena</small>
+        <ul><li>Acompañamiento en tareas</li><li>Refuerzo escolar</li><li>Actividades y manualidades</li></ul>
+      </article>
+      <article class="plan top rv">
+        <span class="pill">Más conveniente</span>
+        <h3>Mensual</h3>
+        <div class="precio" data-precio="160000"></div><small>por mes</small>
+        <ul><li>Todo lo del plan quincenal</li><li>Cupo asegurado para tu hijo</li><li>Manualidades de temporada</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="inscripcion">
+  <div class="wrap cols">
+    <div>
+      <span class="tag rv">Ingreso</span>
+      <h2 class="rv">Inscribe a tu hijo/a</h2>
+      <p class="rv">Llena el formulario y se abre WhatsApp con tus datos listos para enviar. Así hablamos directamente contigo y confirmamos el cupo.</p>
+    </div>
+    <form id="form" class="rv">
+      <label>Nombre del niño/a<input name="nino" required autocomplete="off"></label>
+      <div class="dos">
+        <label>Edad<input name="edad" type="number" min="1" max="17" required></label>
+        <label>Grado (si aplica)<input name="grado" placeholder="Ej: 2.º primaria"></label>
+      </div>
+      <label>Nombre del acudiente<input name="acudiente" required autocomplete="name"></label>
+      <label>Teléfono del acudiente<input name="tel" type="tel" required autocomplete="tel"></label>
+      <div class="dos">
+        <label>Plan
+          <select name="plan"><option>Quincenal</option><option>Mensual</option></select>
+        </label>
+        <label>Jornada
+          <select name="jornada"><option>Mañana</option><option>Tarde</option><option>Todo el día</option></select>
+        </label>
+      </div>
+      <label>Algo que debamos saber (alergias, tareas, etc.)<textarea name="obs" rows="3"></textarea></label>
+      <button class="btn wa" type="submit">Enviar por WhatsApp</button>
+      <p class="nota">Al enviar se abre WhatsApp; no se guarda nada en esta página.</p>
+    </form>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <span class="tag rv" style="background:var(--sol);color:var(--tinta)">Contacto</span>
+    <h2 class="rv">Escríbenos directo</h2>
+    <p class="rv">Habla con <b id="nombre"></b>, quien cuida a los niños:</p>
+    <a class="tel rv" id="tel" data-wa href="#" target="_blank" rel="noopener"></a>
+    <a class="btn wa rv" data-wa href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+  </div>
+</section>
+<footer>© <span id="y"></span> Jugar es mi mundo · Hecho con cariño</footer>
+
+<a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.9L3 29l6.3-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.6 19.6l-.4-.2-3.7 1.2 1.2-3.6-.3-.4A10.6 10.6 0 0 1 16 5.4zm-4 5.3c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.6 3.8c.2.3 2.6 4.1 6.4 5.6 3.1 1.2 3.7 1 4.4.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.3-1.1c-.3-.1-.6-.2-.8.2l-1 1.200c-.2.2-.4.3-.7.100-.4-.2-1.500-.6-2.800-1.700-1-.9-1.700-2-1.900-2.400-.2-.4 0-.6.200-.8l.5-.6c.2-.2.2-.4.400-.6.100-.3.100-.5 0-.7l-1.100-2.600c-.3-.7-.6-.6-.8-.6z"/></svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+/* ===== EDITA SOLO ESTO ===== */
+const CFG = {
+  nombre: "Nombre de la profe",        // quien atiende a los niños
+  tel: "573000000000",                  // WhatsApp con indicativo país, sin + ni espacios (Colombia = 57)
+  fotos: [                              // pon las fotos en la carpeta img/ con estos nombres
+    ["img/foto1.jpg","Pintura con las manos","🎨","#FF6B5B"],
+    ["img/foto2.jpg","Collage de colores","✂️","#4CC3F0"],
+    ["img/foto3.jpg","Títeres y muñecos","🧸","#8E6BE8"],
+    ["img/foto4.jpg","Hora de tareas","📚","#5ED3A5"],
+    ["img/foto5.jpg","Origami","📄","#FFC83D"],
+    ["img/foto6.jpg","Detalles para fiestas","🎁","#FF6B5B"]
+  ]
+};
+/* =========================== */
+const $=s=>document.querySelector(s), wa=(t="Hola, quiero información sobre la guardería")=>`https://wa.me/${CFG.tel}?text=${encodeURIComponent(t)}`;
+
+// contacto
+$("#nombre").textContent=CFG.nombre;
+$("#tel").textContent="+"+CFG.tel.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/,"$1 $2 $3 $4");
+document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa());
+$("#y").textContent=new Date().getFullYear();
+
+// precios
+document.querySelectorAll("[data-precio]").forEach(e=>e.textContent="$"+(+e.dataset.precio).toLocaleString("es-CO"));
+
+// galería: si la foto no existe, queda la tarjeta de color
+$("#galeria").innerHTML=CFG.fotos.map(([src,t,emo,c])=>
+  `<figure class="foto rv" style="--c:${c}"><span class="emo">${emo}</span><img src="${src}" alt="${t}" loading="lazy" onerror="this.remove()"><figcaption>${t}</figcaption></figure>`).join("");
+
+// inscripción -> WhatsApp
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const msg=`*Inscripción – Jugar es mi mundo*\nNiño/a: ${d.nino} (${d.edad} años)\nGrado: ${d.grado||"-"}\nAcudiente: ${d.acudiente}\nTeléfono: ${d.tel}\nPlan: ${d.plan}\nJornada: ${d.jornada}\nObservaciones: ${d.obs||"-"}`;
+  window.open(wa(msg),"_blank","noopener");
+});
+
+// aparecer al bajar
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+
+// scroll suave con inercia (sin barra)
+if(window.Lenis && !matchMedia("(prefers-reduced-motion:reduce)").matches){
+  const l=new Lenis({lerp:.08});
+  (function r(t){l.raf(t);requestAnimationFrame(r)})(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();l.scrollTo(a.getAttribute("href"),{offset:-20})}));
+}
+</script>
+</body>
+</html>
