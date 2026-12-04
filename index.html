@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jugar es mi mundo · Guardería y refuerzo escolar</title>
-<meta name="description" content="Guardería, refuerzo escolar y manualidades para niños. Inscripciones abiertas, escríbenos por WhatsApp.">
+<title>Jugar es mi mundo · Refuerzo personalizado y manualidades</title>
+<meta name="description" content="Refuerzo escolar personalizado, guardería y manualidades para niños. Inscripciones abiertas, escríbenos por WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231E8FE0'/%3E%3Cpath d='M20 35q12-14 26-6 6 14-6 22-12 2-20-6zM56 58q16-6 24 8-2 16-18 17-10-10-6-25z' fill='%238CC63F'/%3E%3Ccircle cx='38' cy='40' r='11' fill='%23fff'/%3E%3Ccircle cx='64' cy='40' r='11' fill='%23fff'/%3E%3Ccircle cx='40' cy='42' r='5' fill='%235b2a2a'/%3E%3Ccircle cx='62' cy='42' r='5' fill='%235b2a2a'/%3E%3Cpath d='M32 62q18 22 36 0z' fill='%237a1f2b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --sol:#FFC83D; --coral:#FF6B5B; --cielo:#4CC3F0; --menta:#5ED3A5; --uva:#8E6BE8;
-  --crema:#FFF8EC; --tinta:#2B2A3A;
+  /* colores tomados del letrero y del fondo de arcoíris */
+  --verde:#8CC63F; --verde2:#4E9A2B; --azul:#1E8FE0; --azul2:#154C8C; --rojo:#E5372E;
+  --cielo:#CFE9F7; --crema:#FFFBEF; --oro:#F2B93B; --tinta:#1F2D3D;
   --r:28px;
 }
 *{box-sizing:border-box;margin:0}
@@ -23,95 +25,140 @@ h1,h2,h3,.logo{font-family:Fredoka,sans-serif;line-height:1.1}
 a{color:inherit}
 section{padding:96px 6vw;position:relative}
 .wrap{max-width:1100px;margin:auto}
-h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:16px}
-.tag{display:inline-block;background:var(--tinta);color:var(--crema);padding:4px 14px;border-radius:99px;font:600 .8rem Fredoka;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:16px;color:var(--azul2)}
+.tag{display:inline-block;background:var(--azul2);color:#fff;padding:4px 14px;border-radius:99px;font:600 .8rem Fredoka;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
 
 /* nav */
-nav{position:fixed;inset:14px 14px auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 22px;background:#fffc;backdrop-filter:blur(10px);border-radius:99px;box-shadow:0 6px 24px #0001;max-width:1100px;margin:auto}
-.logo{font-weight:700;font-size:1.25rem;text-decoration:none}
-.logo b{color:var(--coral)}
+nav{position:fixed;inset:14px 14px auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:8px 12px 8px 14px;background:#fffd;backdrop-filter:blur(10px);border-radius:99px;box-shadow:0 6px 24px #0001;max-width:1100px;margin:auto}
+.logo{font-weight:700;font-size:1.2rem;text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--azul2)}
+.av{display:block;flex:none}
+.logo .av{width:44px;height:44px}
+.logo b{color:var(--verde2)}
 nav .links{display:flex;gap:22px;align-items:center}
 nav .links a{text-decoration:none;font-weight:700;font-size:.95rem}
-.btn{display:inline-block;background:var(--coral);color:#fff;font:600 1.05rem Fredoka;padding:14px 28px;border-radius:99px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 0 #c4483b}
-.btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 #c4483b}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c4483b}
+.btn{display:inline-block;background:var(--rojo);color:#fff;font:600 1.05rem Fredoka;padding:14px 28px;border-radius:99px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 0 #a8231c}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 #a8231c}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a8231c}
 .btn.wa{background:#25D366;box-shadow:0 6px 0 #168a43}
 .btn.wa:hover{box-shadow:0 9px 0 #168a43}
 nav .btn{padding:9px 20px;font-size:.95rem;box-shadow:none}
-@media(max-width:720px){nav .links a:not(.btn){display:none}}
+@media(max-width:720px){nav .links a:not(.btn){display:none}.logo span{font-size:1.05rem}}
 
-/* hero */
-#inicio{min-height:100vh;display:grid;align-items:center;background:var(--sol);overflow:hidden;padding-top:130px}
-#inicio h1{font-size:clamp(2.8rem,9vw,7rem);max-width:12ch}
-#inicio h1 em{font-style:normal;color:#fff;text-shadow:4px 4px 0 var(--coral)}
-#inicio p{max-width:46ch;font-size:1.2rem;margin:22px 0 32px}
-.blob{position:absolute;border-radius:50%;animation:flota 7s ease-in-out infinite;z-index:0}
-.blob.a{width:260px;height:260px;background:var(--cielo);right:-60px;top:14%}
-.blob.b{width:140px;height:140px;background:var(--coral);right:18%;bottom:12%;animation-delay:-2s}
-.blob.c{width:90px;height:90px;background:var(--uva);left:48%;top:20%;animation-delay:-4s}
-.blob.d{width:200px;height:200px;border-radius:40% 60% 50% 50%;background:var(--menta);right:8%;top:48%;animation-delay:-1s}
-@keyframes flota{50%{transform:translateY(-26px) rotate(8deg)}}
-#inicio .wrap{position:relative;z-index:1}
-.ola{position:absolute;bottom:-1px;left:0;width:100%;height:60px}
+/* hero: cielo + arcoíris pastel + estrellas */
+#inicio{min-height:100vh;display:grid;align-items:center;background:linear-gradient(#bfe3f6,#e6f4fb);overflow:hidden;padding-top:120px;padding-bottom:110px}
+#inicio .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+@media(max-width:820px){#inicio .wrap{grid-template-columns:1fr;text-align:center}#inicio p{margin-inline:auto}}
+#inicio h1{font-size:clamp(3rem,9vw,6.6rem);color:var(--azul);text-shadow:3px 3px 0 #fff,-2px -2px 0 #fff,3px -2px 0 #fff,-2px 3px 0 #fff,6px 7px 0 #154c8c33}
+.pildora{display:inline-block;background:var(--verde);color:#fff;font:700 clamp(1rem,2.6vw,1.5rem) Fredoka;padding:6px 22px;border-radius:99px;margin:14px 0 6px;text-shadow:0 2px 0 #4e9a2b;letter-spacing:.04em;text-transform:uppercase}
+#inicio p{max-width:44ch;font-size:1.2rem;margin:16px 0 30px}
+.logo-grande{width:min(100%,460px);justify-self:center;border-radius:50%;filter:drop-shadow(0 22px 30px #154c8c55);animation:flota 6s ease-in-out infinite}
+.arco{position:absolute;right:-8%;bottom:-18%;width:min(1000px,115vw);z-index:1;opacity:.95}
+.arco path{fill:none;stroke-width:46}
+.est{position:absolute;z-index:1;width:var(--s);aspect-ratio:1;background:var(--oro);clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%);animation:brilla 3s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes flota{50%{transform:translateY(-18px) rotate(2deg)}}
+@keyframes brilla{50%{transform:scale(.7) rotate(18deg);opacity:.6}}
+.ola{position:absolute;bottom:-1px;left:0;width:100%;height:60px;z-index:3}
 
 /* manualidades */
 #manualidades{background:var(--crema)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 40px}
 .chips span{background:#fff;padding:8px 18px;border-radius:99px;font-weight:700;box-shadow:0 3px 0 #0001}
 .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
-.foto{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--c);display:grid;place-items:center;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.foto{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--c);display:grid;place-items:center;transition:transform .4s cubic-bezier(.2,.8,.2,1);border:5px solid #fff;box-shadow:0 8px 0 #0001}
 .foto:nth-child(3n+2){margin-top:30px}
 .foto:hover{transform:rotate(-2deg) scale(1.03)}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .foto .emo{font-size:4.5rem}
-.foto figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:#fffd;padding:8px 14px;border-radius:99px;font:600 .95rem Fredoka;text-align:center}
+.foto figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:#fffe;padding:8px 14px;border-radius:99px;font:600 .95rem Fredoka;text-align:center}
 
 /* precios */
-#precios{background:var(--cielo)}
+#precios{background:var(--verde)}
+#precios h2{color:#fff;text-shadow:0 3px 0 var(--verde2)}
+#precios>.wrap>p{color:#fff;font-weight:700}
 .planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:34px}
 .plan{background:#fff;border-radius:var(--r);padding:36px 30px;position:relative;box-shadow:0 10px 0 #0002}
-.plan.top{background:var(--sol)}
-.plan .pill{position:absolute;top:-14px;right:22px;background:var(--coral);color:#fff;padding:4px 14px;border-radius:99px;font:600 .85rem Fredoka}
-.plan h3{font-size:1.5rem}
-.precio{font:700 3.4rem Fredoka;margin:10px 0 4px}
-.precio small{font-size:1rem;font-weight:500}
+.plan.top{background:var(--cielo)}
+.plan .pill{position:absolute;top:-14px;right:22px;background:var(--rojo);color:#fff;padding:4px 14px;border-radius:99px;font:600 .85rem Fredoka}
+.plan h3{font-size:1.5rem;color:var(--azul2)}
+.precio{font:700 3.4rem Fredoka;margin:10px 0 4px;color:var(--azul)}
+.plan small{font-size:1rem}
 .plan ul{list-style:none;padding:0;margin-top:14px}
 .plan li{padding:5px 0 5px 28px;position:relative}
-.plan li::before{content:"★";position:absolute;left:0;color:var(--coral)}
+.plan li::before{content:"★";position:absolute;left:0;color:var(--oro)}
 
 /* inscripción */
-#inscripcion{background:var(--menta)}
+#inscripcion{background:linear-gradient(#cfe9f7,#e9f6fc)}
 .cols{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:start}
 @media(max-width:820px){.cols{grid-template-columns:1fr}}
-form{background:#fff;padding:32px;border-radius:var(--r);display:grid;gap:16px;box-shadow:0 10px 0 #0002}
+form{background:#fff;padding:32px;border-radius:var(--r);display:grid;gap:16px;box-shadow:0 10px 0 #154c8c22}
 label{display:grid;gap:6px;font-weight:700;font-size:.95rem}
-input,select,textarea{font:inherit;padding:12px 16px;border:2px solid #e7e2d6;border-radius:16px;background:var(--crema);width:100%}
-input:focus,select:focus,textarea:focus{outline:3px solid var(--cielo);border-color:transparent}
+input,select,textarea{font:inherit;padding:12px 16px;border:2px solid #dcebd0;border-radius:16px;background:var(--crema);width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--azul);border-color:transparent}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:480px){.dos{grid-template-columns:1fr}}
 .nota{font-size:.85rem;opacity:.75}
 
 /* contacto */
-#contacto{background:var(--tinta);color:var(--crema);text-align:center}
-#contacto h2{margin-inline:auto}
-#contacto .tel{font:700 clamp(2rem,6vw,4rem) Fredoka;color:var(--sol);display:block;margin:10px 0 28px;text-decoration:none}
-footer{background:var(--tinta);color:#fff8;text-align:center;padding:0 6vw 40px;font-size:.9rem}
+#contacto{background:var(--azul2);color:#fff;text-align:center}
+#contacto h2{margin-inline:auto;color:#fff}
+#contacto .tel{font:700 clamp(2rem,6vw,4rem) Fredoka;color:var(--oro);display:block;margin:10px 0 28px;text-decoration:none}
+footer{background:var(--azul2);color:#fff9;text-align:center;padding:0 6vw 40px;font-size:.9rem}
 
 /* whatsapp flotante */
 .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px #0004;animation:pulso 2.4s infinite}
 .fab svg{width:34px;height:34px;fill:#fff}
 @keyframes pulso{50%{transform:scale(1.1)}}
 
+/* Mundi, el asistente */
+#mundi{position:fixed;left:14px;bottom:14px;z-index:30;width:120px;height:118px;padding:0;background:none;border:0;cursor:pointer}
+#mundi .av{width:100%;height:100%;filter:drop-shadow(0 8px 8px #0003);animation:bota 3s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(-8px)}}
+/* personaje animado */
+.av svg{width:100%;height:100%;overflow:visible;display:block}
+.brazo{animation:saluda 1.6s ease-in-out infinite;transform-origin:44px 100px}
+.ojo{animation:parpa 4.5s infinite}
+@keyframes saluda{50%{transform:rotate(-16deg)}}
+@keyframes parpa{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.pup{transition:transform .12s}
+.boca{transform-origin:100px 112px}
+.habla .boca{animation:habla .32s infinite}
+@keyframes habla{50%{transform:scaleY(.55)}}
+.nino{animation:salta 1.8s ease-in-out infinite}
+@keyframes salta{50%{transform:translateY(-6px)}}
+#saludo{position:fixed;left:134px;bottom:60px;z-index:30;background:#fff;padding:10px 16px;border-radius:20px 20px 20px 4px;font-weight:700;box-shadow:0 6px 20px #0003;opacity:0;transform:translateX(-10px);transition:.5s;pointer-events:none;max-width:230px}
+#saludo.on{opacity:1;transform:none}
+.chat{position:fixed;left:20px;bottom:142px;z-index:31;width:min(370px,calc(100vw - 40px));height:min(520px,calc(100vh - 160px));background:#fff;border-radius:24px;box-shadow:0 14px 50px #0004;display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(.95);opacity:0;pointer-events:none;transform-origin:bottom left;transition:.3s cubic-bezier(.2,.8,.2,1)}
+.chat.open{transform:none;opacity:1;pointer-events:auto}
+.chat header{background:var(--verde);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.chat header .av{width:50px;height:50px}
+.chat header b{font:600 1.1rem Fredoka;display:block}
+.chat header small{opacity:.9;font-size:.78rem}
+.chat header button{margin-left:auto;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;line-height:1}
+#msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none;background:#f4fbea}
+#msgs::-webkit-scrollbar{display:none}
+.m{max-width:86%;padding:10px 14px;border-radius:18px;font-size:.95rem;line-height:1.45;animation:sube .3s}
+.m.bot{background:#fff;border-bottom-left-radius:4px;box-shadow:0 2px 0 #0001}
+.m.yo{background:var(--azul);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.m a{color:var(--azul);font-weight:700}
+@keyframes sube{from{opacity:0;transform:translateY(8px)}}
+.rapidas{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 4px;background:#f4fbea}
+.rapidas button{background:#fff;border:2px solid var(--verde);color:var(--verde2);font:600 .85rem Fredoka;padding:6px 12px;border-radius:99px;cursor:pointer}
+.rapidas button:hover{background:var(--verde);color:#fff}
+.chat form{display:flex;gap:8px;padding:10px 14px 14px;background:#f4fbea;box-shadow:none;border-radius:0}
+.chat form input{border-radius:99px;padding:10px 16px}
+.chat form button{background:var(--rojo);color:#fff;border:0;border-radius:99px;padding:0 18px;font:600 .95rem Fredoka;cursor:pointer}
+@media(max-width:480px){#saludo{display:none}}
+
 /* aparecer al bajar */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.blob,.fab{animation:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.logo-grande,.est,.fab,.av,.av *{animation:none!important}}
 </style>
 </head>
 <body>
 
 <nav>
-  <a class="logo" href="#inicio">Jugar es <b>mi mundo</b></a>
+  <a class="logo" href="#inicio"><i class="av" data-mundi></i><span>Jugar es <b>mi mundo</b></span></a>
   <div class="links">
     <a href="#manualidades">Manualidades</a>
     <a href="#precios">Precios</a>
@@ -121,13 +168,27 @@ footer{background:var(--tinta);color:#fff8;text-align:center;padding:0 6vw 40px;
 </nav>
 
 <section id="inicio">
-  <i class="blob a"></i><i class="blob b"></i><i class="blob c"></i><i class="blob d"></i>
+  <i class="est" style="--s:34px;--d:0s;left:6%;top:22%"></i>
+  <i class="est" style="--s:22px;--d:-1s;left:42%;top:16%"></i>
+  <i class="est" style="--s:44px;--d:-2s;right:7%;top:14%"></i>
+  <i class="est" style="--s:26px;--d:-.5s;left:12%;bottom:24%"></i>
+  <svg class="arco" viewBox="0 0 1000 520" aria-hidden="true">
+    <path d="M30 520A470 470 0 0 1 970 520" stroke="#F7899B"/>
+    <path d="M76 520A424 424 0 0 1 924 520" stroke="#F9B26B"/>
+    <path d="M122 520A378 378 0 0 1 878 520" stroke="#FBE58A"/>
+    <path d="M168 520A332 332 0 0 1 832 520" stroke="#A5DDB1"/>
+    <path d="M214 520A286 286 0 0 1 786 520" stroke="#8FCFF2"/>
+  </svg>
   <div class="wrap">
-    <h1>Jugar es <em>mi mundo</em></h1>
-    <p>Guardería, refuerzo escolar y manualidades. Un lugar cálido donde los niños juegan, aprenden y hacen sus tareas acompañados.</p>
-    <a class="btn" href="#inscripcion">¡Inscribe a tu peque!</a>
+    <div>
+      <h1>Jugar es mi mundo</h1>
+      <span class="pildora">Refuerzo personalizado</span>
+      <p>Un lugar cálido donde los niños juegan, aprenden, hacen sus tareas y crean manualidades, siempre acompañados.</p>
+      <a class="btn" href="#inscripcion">¡Inscribe a tu peque!</a>
+    </div>
+    <img class="logo-grande" src="img/logo.png" alt="Logo de Jugar es mi mundo: un globo terráqueo sonriente con tres niños" width="460" height="460">
   </div>
-  <svg class="ola" viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#FFF8EC" d="M0 30c240 40 480 40 720 10s480-30 720 10v10H0z"/></svg>
+  <svg class="ola" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFFBEF" d="M0 30c240 40 480 40 720 10s480-30 720 10v10H0z"/></svg>
 </section>
 
 <section id="manualidades">
@@ -143,13 +204,13 @@ footer{background:var(--tinta);color:#fff8;text-align:center;padding:0 6vw 40px;
 <section id="precios">
   <div class="wrap">
     <span class="tag rv">Precios</span>
-    <h2 class="rv">Refuerzo escolar</h2>
+    <h2 class="rv">Refuerzo personalizado</h2>
     <p class="rv">Elige el plan que mejor se ajuste a tu familia.</p>
     <div class="planes">
       <article class="plan rv">
         <h3>Quincenal</h3>
         <div class="precio" data-precio="80000"></div><small>por quincena</small>
-        <ul><li>Acompañamiento en tareas</li><li>Refuerzo escolar</li><li>Actividades y manualidades</li></ul>
+        <ul><li>Acompañamiento en tareas</li><li>Refuerzo escolar personalizado</li><li>Actividades y manualidades</li></ul>
       </article>
       <article class="plan top rv">
         <span class="pill">Más conveniente</span>
@@ -193,7 +254,7 @@ footer{background:var(--tinta);color:#fff8;text-align:center;padding:0 6vw 40px;
 
 <section id="contacto">
   <div class="wrap">
-    <span class="tag rv" style="background:var(--sol);color:var(--tinta)">Contacto</span>
+    <span class="tag rv" style="background:var(--oro);color:var(--tinta)">Contacto</span>
     <h2 class="rv">Escríbenos directo</h2>
     <p class="rv">Habla con <b id="nombre"></b>, quien cuida a los niños:</p>
     <a class="tel rv" id="tel" data-wa href="#" target="_blank" rel="noopener"></a>
@@ -202,8 +263,18 @@ footer{background:var(--tinta);color:#fff8;text-align:center;padding:0 6vw 40px;
 </section>
 <footer>© <span id="y"></span> Jugar es mi mundo · Hecho con cariño</footer>
 
+<!-- Mundi, el asistente -->
+<div id="saludo">¡Hola! Soy Mundi 🌎 ¿Te ayudo?</div>
+<button id="mundi" aria-label="Hablar con Mundi, el asistente"><i class="av" data-mundi="ninos"></i></button>
+<div class="chat" id="chat" role="dialog" aria-label="Chat con Mundi">
+  <header><i class="av" data-mundi></i><div><b>Mundi</b><small>Asistente de Jugar es mi mundo</small></div><button id="cerrar" aria-label="Cerrar">×</button></header>
+  <div id="msgs" data-lenis-prevent></div>
+  <div class="rapidas" id="rapidas"></div>
+  <form id="cf"><input id="ci" placeholder="Escribe tu pregunta…" autocomplete="off" aria-label="Tu pregunta"><button>Enviar</button></form>
+</div>
+
 <a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.9L3 29l6.3-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.6 19.6l-.4-.2-3.7 1.2 1.2-3.6-.3-.4A10.6 10.6 0 0 1 16 5.4zm-4 5.3c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.6 3.8c.2.3 2.6 4.1 6.4 5.6 3.1 1.2 3.7 1 4.4.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.3-1.1c-.3-.1-.6-.2-.8.2l-1 1.200c-.2.2-.4.3-.7.100-.4-.2-1.500-.6-2.800-1.700-1-.9-1.700-2-1.900-2.400-.2-.4 0-.6.200-.8l.5-.6c.2-.2.2-.4.400-.6.100-.3.100-.5 0-.7l-1.100-2.600c-.3-.7-.6-.6-.8-.6z"/></svg>
+  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.9L3 29l6.3-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.6 19.6l-.4-.2-3.7 1.2 1.2-3.6-.3-.4A10.6 10.6 0 0 1 16 5.4zm-4 5.3c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.6 3.8c.2.3 2.6 4.1 6.4 5.6 3.1 1.2 3.7 1 4.4.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.300-1.100c-.3-.1-.6-.2-.8.2l-1 1.200c-.2.2-.4.3-.7.100-.4-.2-1.500-.6-2.800-1.700-1-.9-1.700-2-1.900-2.400-.2-.4 0-.6.200-.8l.5-.6c.2-.2.2-.4.400-.6.100-.3.100-.5 0-.7l-1.100-2.600c-.3-.7-.6-.6-.8-.6z"/></svg>
 </a>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -212,17 +283,20 @@ footer{background:var(--tinta);color:#fff8;text-align:center;padding:0 6vw 40px;
 const CFG = {
   nombre: "Nombre de la profe",        // quien atiende a los niños
   tel: "573000000000",                  // WhatsApp con indicativo país, sin + ni espacios (Colombia = 57)
-  fotos: [                              // pon las fotos en la carpeta img/ con estos nombres
-    ["img/foto1.jpg","Pintura con las manos","🎨","#FF6B5B"],
-    ["img/foto2.jpg","Collage de colores","✂️","#4CC3F0"],
-    ["img/foto3.jpg","Títeres y muñecos","🧸","#8E6BE8"],
-    ["img/foto4.jpg","Hora de tareas","📚","#5ED3A5"],
-    ["img/foto5.jpg","Origami","📄","#FFC83D"],
-    ["img/foto6.jpg","Detalles para fiestas","🎁","#FF6B5B"]
+  precios: {quincenal: 80000, mensual: 160000},
+  fotos: [                              // pon tus fotos en img/ con estos nombres
+    ["img/arcoiris.jpg","Nuestro rincón","🌈","#8FCFF2"],
+    ["img/foto1.jpg","Pintura con las manos","🎨","#F7899B"],
+    ["img/foto2.jpg","Collage de colores","✂️","#8CC63F"],
+    ["img/foto3.jpg","Títeres y muñecos","🧸","#1E8FE0"],
+    ["img/foto4.jpg","Hora de tareas","📚","#FBE58A"],
+    ["img/foto5.jpg","Detalles para fiestas","🎁","#F9B26B"]
   ]
 };
 /* =========================== */
-const $=s=>document.querySelector(s), wa=(t="Hola, quiero información sobre la guardería")=>`https://wa.me/${CFG.tel}?text=${encodeURIComponent(t)}`;
+const $=s=>document.querySelector(s), money=n=>"$"+n.toLocaleString("es-CO");
+const wa=(t="Hola, quiero información sobre Jugar es mi mundo")=>`https://wa.me/${CFG.tel}?text=${encodeURIComponent(t)}`;
+let lenis;
 
 // contacto
 $("#nombre").textContent=CFG.nombre;
@@ -231,7 +305,7 @@ document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa());
 $("#y").textContent=new Date().getFullYear();
 
 // precios
-document.querySelectorAll("[data-precio]").forEach(e=>e.textContent="$"+(+e.dataset.precio).toLocaleString("es-CO"));
+document.querySelectorAll("[data-precio]").forEach(e=>e.textContent=money(+e.dataset.precio));
 
 // galería: si la foto no existe, queda la tarjeta de color
 $("#galeria").innerHTML=CFG.fotos.map(([src,t,emo,c])=>
@@ -249,12 +323,73 @@ $("#form").addEventListener("submit",e=>{
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(e=>io.observe(e));
 
-// scroll suave con inercia (sin barra)
+// scroll suave con inercia (sin barra); los enlaces # funcionan también dentro del chat
 if(window.Lenis && !matchMedia("(prefers-reduced-motion:reduce)").matches){
-  const l=new Lenis({lerp:.08});
-  (function r(t){l.raf(t);requestAnimationFrame(r)})(0);
-  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();l.scrollTo(a.getAttribute("href"),{offset:-20})}));
+  lenis=new Lenis({lerp:.08});
+  (function r(t){lenis.raf(t);requestAnimationFrame(r)})(0);
 }
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a||a.getAttribute("href")==="#")return;
+  e.preventDefault(); $("#chat").classList.remove("open");
+  const t=a.getAttribute("href");
+  lenis?lenis.scrollTo(t,{offset:-20}):$(t).scrollIntoView({behavior:"smooth"});
+});
+
+/* ===== Mundi dibujado en SVG (animado con CSS; los ojos siguen el cursor) ===== */
+let nMundi=0;
+const mundiSVG=ninos=>{
+  const id="g"+(nMundi++);
+  const nino=(x,camisa,pelo,delay,coletas,saluda)=>`<g class="nino" style="animation-delay:${delay}s"><path d="M${x+(saluda?-10:10)} 196q${saluda?-9:9} -4 ${saluda?-9:9} -14" stroke="#F6C08E" stroke-width="4.5" stroke-linecap="round" fill="none"/><rect x="${x-11}" y="192" width="22" height="22" rx="8" fill="${camisa}"/><ellipse cx="${x-5}" cy="214" rx="6" ry="3" fill="#2b3a67"/><ellipse cx="${x+5}" cy="214" rx="6" ry="3" fill="#2b3a67"/><circle cx="${x}" cy="184" r="12.5" fill="#F6C08E"/>${coletas?`<circle cx="${x-15}" cy="180" r="5.5" fill="${pelo}"/><circle cx="${x+15}" cy="180" r="5.5" fill="${pelo}"/>`:""}<path d="M${x-12.5} 183q1-15 12.5-15t12.5 15q-6-8-12.5-6.500t-12.500 6.500z" fill="${pelo}"/><circle cx="${x-4}" cy="186" r="1.7" fill="#2a1d1d"/><circle cx="${x+4}" cy="186" r="1.7" fill="#2a1d1d"/><path d="M${x-4} 190q4 3.500 8 0" stroke="#a24b3a" stroke-width="1.600" fill="none" stroke-linecap="round"/><circle cx="${x-8}" cy="189" r="2.200" fill="#F7899B" opacity=".6"/><circle cx="${x+8}" cy="189" r="2.200" fill="#F7899B" opacity=".6"/></g>`;
+  const ojo=cx=>`<g class="ojo" style="transform-origin:${cx}px 76px"><circle cx="${cx}" cy="76" r="20" fill="url(#${id}w)"/><g class="pup"><circle cx="${cx}" cy="78" r="10.500" fill="#14181f"/><circle cx="${cx+3.500}" cy="73.500" r="3.400" fill="#fff"/><circle cx="${cx-3}" cy="82" r="1.700" fill="#fff" opacity=".8"/></g></g>`;
+  return `<svg viewBox="${ninos?"0 0 200 196":"8 8 184 156"}" aria-hidden="true"><defs>
+  <radialGradient id="${id}a" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#6cc8f7"/><stop offset=".55" stop-color="#2E9BE6"/><stop offset="1" stop-color="#1569B5"/></radialGradient>
+  <radialGradient id="${id}l" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#b4e26c"/><stop offset="1" stop-color="#5FAE2E"/></radialGradient>
+  <radialGradient id="${id}w" cx=".4" cy=".35" r=".8"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#dbe6ee"/></radialGradient>
+  <radialGradient id="${id}t" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#FF9DAE"/><stop offset="1" stop-color="#EE5D79"/></radialGradient>
+  <clipPath id="${id}c"><circle cx="100" cy="90" r="66"/></clipPath></defs>
+  <g class="brazo"><path d="M44 100Q10 88 22 54" stroke="#1E8FE0" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M22 52V34" stroke="#7BC043" stroke-width="7" stroke-linecap="round"/><circle cx="22" cy="56" r="9" fill="url(#${id}l)"/></g>
+  <path d="M156 100Q188 112 184 140" stroke="#1E8FE0" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="184" cy="142" r="9" fill="url(#${id}l)"/>
+  <ellipse cx="100" cy="162" rx="46" ry="6" fill="#154C8C" opacity=".18"/>
+  <circle cx="100" cy="90" r="66" fill="url(#${id}a)"/>
+  <g clip-path="url(#${id}c)" fill="url(#${id}l)"><path d="M50 60q22-24 46-8 8 22-10 34-20 6-34-4z"/><path d="M110 100q28-12 44 12-4 26-30 28-20-14-14-40z"/><path d="M42 106q16 6 14 24-14 4-22-8z"/><path d="M118 40q18-8 30 6-10 10-26 6z"/><ellipse cx="74" cy="46" rx="28" ry="13" fill="#fff" opacity=".22"/><circle cx="100" cy="90" r="62" fill="none" stroke="#0d4f94" stroke-width="8" opacity=".25"/></g>
+  <path d="M64 56Q78 44 94 54" stroke="#222b38" stroke-width="5" stroke-linecap="round" fill="none" class="ceja"/><path d="M106 54Q122 44 136 56" stroke="#222b38" stroke-width="5" stroke-linecap="round" fill="none" class="ceja"/>
+  ${ojo(78)}${ojo(122)}
+  <circle cx="58" cy="104" r="7" fill="#F7899B" opacity=".5"/><circle cx="142" cy="104" r="7" fill="#F7899B" opacity=".5"/>
+  <g class="boca"><path d="M68 106Q100 156 132 106Q100 114 68 106z" fill="#1b1015"/><path d="M76 107Q100 114.500 124 107Q122 118 100 120Q78 118 76 107z" fill="#fff"/><ellipse cx="100" cy="125" rx="14" ry="7" fill="url(#${id}t)"/></g>
+  ${ninos?`<g transform="translate(0,-24)">`+nino(48,"#E5372E","#2b1d14",0,0,1)+nino(100,"#EE5D79","#E8553B",.4,1,1)+nino(152,"#E5372E","#E8913B",.8,0,0)+`</g>`:""}</svg>`;
+};
+document.querySelectorAll("[data-mundi]").forEach(e=>e.innerHTML=mundiSVG(e.dataset.mundi==="ninos"));
+addEventListener("pointermove",e=>{
+  const r=$("#mundi").getBoundingClientRect(), x=e.clientX-(r.left+r.width/2), y=e.clientY-(r.top+r.height/2), d=Math.hypot(x,y)||1, k=Math.min(1,d/200)*5;
+  document.querySelectorAll(".pup").forEach(p=>p.style.transform=`translate(${x/d*k}px,${y/d*k}px)`);
+});
+const habla=()=>{const a=document.querySelectorAll("[data-mundi]");a.forEach(e=>e.classList.add("habla"));setTimeout(()=>a.forEach(e=>e.classList.remove("habla")),1400)};
+
+/* ===== Mundi: asistente con respuestas preparadas (sin servidor ni IA) ===== */
+const chat=$("#chat"), msgs=$("#msgs");
+const wlink=(t,txt)=>`<a href="${wa(t)}" target="_blank" rel="noopener">${txt}</a>`;
+const RESP={
+  hola:()=>`¡Hola! Soy Mundi 🌎, el asistente de <b>Jugar es mi mundo</b>. Respondo preguntas frecuentes; para lo demás te paso con ${CFG.nombre}. ¿Qué quieres saber?`,
+  precios:()=>`El refuerzo personalizado cuesta:<br>• <b>Quincenal:</b> ${money(CFG.precios.quincenal)}<br>• <b>Mensual:</b> ${money(CFG.precios.mensual)}`,
+  inscribir:()=>`¡Qué alegría! Llena el formulario de ingreso y se abre WhatsApp con los datos listos. <a href="#inscripcion">Ir al formulario →</a>`,
+  manualidades:()=>`Hacemos pintura, collage, origami, muñecos, tejido, detalles para fiestas y ayudamos con las tareas del colegio. <a href="#manualidades">Ver la galería →</a>`,
+  horarios:()=>`Hay jornada de mañana, de tarde o todo el día. Los horarios exactos los confirma ${CFG.nombre} por WhatsApp. ${wlink("Hola, quiero preguntar por los horarios","Preguntar por WhatsApp →")}`,
+  hablar:()=>`Con gusto te comunico con ${CFG.nombre}. ${wlink("Hola, quiero información sobre Jugar es mi mundo","Abrir WhatsApp →")}`,
+  otro:()=>`Eso lo responde mejor ${CFG.nombre}. ${wlink("Hola, tengo una pregunta","Escríbele por WhatsApp →")}`
+};
+const MENU=[["💰 Precios","precios"],["📝 Inscribir","inscribir"],["🎨 Manualidades","manualidades"],["🕒 Horarios","horarios"],["💬 Hablar con la profe","hablar"]];
+const KW=[[/precio|cost|valor|cu[aá]nto|tarifa|pago|cobr/,"precios"],[/inscri|cupo|matr|ingres|registr/,"inscribir"],[/manual|arte|pintur|origami|tarea|refuerzo/,"manualidades"],[/hora|jornada|abiert|cu[aá]ndo/,"horarios"],[/profe|tel[eé]f|whats|llam|hablar|contact|n[uú]mero/,"hablar"],[/^\s*(hola|buenas?|hey)/,"hola"]];
+const say=(h,c)=>{const d=document.createElement("div");d.className="m "+c;c==="yo"?d.textContent=h:(d.innerHTML=h,habla());msgs.append(d);msgs.scrollTop=msgs.scrollHeight};
+const ask=k=>setTimeout(()=>say(RESP[k](),"bot"),350);
+$("#rapidas").innerHTML=MENU.map(([t,k])=>`<button data-k="${k}">${t}</button>`).join("");
+$("#rapidas").onclick=e=>{const k=e.target.dataset.k;if(k){say(e.target.textContent,"yo");ask(k)}};
+$("#cf").onsubmit=e=>{e.preventDefault();const t=$("#ci").value.trim();if(!t)return;say(t,"yo");$("#ci").value="";ask((KW.find(([r])=>r.test(t.toLowerCase()))||[0,"otro"])[1])};
+let abierto=false;
+const abrir=v=>{chat.classList.toggle("open",v);$("#saludo").classList.remove("on");if(v&&!abierto){abierto=true;say(RESP.hola(),"bot")}};
+$("#mundi").onclick=()=>abrir(!chat.classList.contains("open"));
+$("#cerrar").onclick=()=>abrir(false);
+setTimeout(()=>{if(!abierto)$("#saludo").classList.add("on")},3500);
+setTimeout(()=>$("#saludo").classList.remove("on"),11000);
 </script>
 </body>
 </html>
